@@ -1,0 +1,36 @@
+# Training config optimized for small datasets (< 200 images)
+# Uses aggressive augmentation, frozen backbone, and longer training
+
+model_name: yolov8x-pose.pt
+dataset_yaml: dataset.yaml
+
+# Training — longer with lower LR for small data
+epochs: 200
+image_size: 640
+batch_size: 8
+learning_rate: 0.001
+optimizer: AdamW
+patience: 30
+freeze_layers: 10  # Freeze most of the backbone (transfer learning)
+seed: 42
+
+# Heavier augmentation to compensate for small dataset
+augment: true
+mosaic: 1.0
+mixup: 0.3
+close_mosaic: 20
+
+# Learning rate schedule
+cos_lr: true
+warmup_epochs: 5.0
+weight_decay: 0.0005
+
+# Higher pose loss for better keypoint accuracy
+box_loss_gain: 7.5
+pose_loss_gain: 16.0
+kobj_loss_gain: 2.0
+
+device: auto
+project: runs/judo-pose
+name: train-small-dataset
+workers: 8
