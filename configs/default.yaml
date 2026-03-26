@@ -1,0 +1,38 @@
+# Default training configuration for judo pose estimation
+# Usage: judo-pose train dataset.yaml --config configs/default.yaml
+
+# Model
+model_name: yolov8x-pose.pt
+dataset_yaml: dataset.yaml
+
+# Training
+epochs: 100
+image_size: 640
+batch_size: 16
+learning_rate: 0.01
+optimizer: AdamW
+patience: 20
+freeze_layers: 0
+seed: 42
+
+# Augmentation
+augment: true
+mosaic: 1.0
+mixup: 0.1
+close_mosaic: 10
+
+# Learning rate schedule
+cos_lr: true
+warmup_epochs: 3.0
+weight_decay: 0.0005
+
+# Loss weights (tuned for judo — higher pose loss for keypoint accuracy)
+box_loss_gain: 7.5
+pose_loss_gain: 14.0
+kobj_loss_gain: 2.0
+
+# System
+device: auto
+project: runs/judo-pose
+name: train
+workers: 8
